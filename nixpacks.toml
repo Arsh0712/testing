@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════
+#  Nixpacks Configuration for Railway.com Deployment
+# ═══════════════════════════════════════════════════════════════
+
+[phases.setup]
+nixPkgs = ["...", "python311", "python311Packages.pip", "sqlite", "gcc", "stdenv.cc"]
+aptPkgs = ["python3", "python3-pip", "python3-dev", "libffi-dev", "libsqlite3-dev"]
+
+[phases.install]
+cmds = ["python -m venv /opt/venv && . /opt/venv/bin/activate && pip install --no-cache-dir -r requirements.txt"]
+
+[phases.build]
+cmds = []
+
+[phases.start]
+cmd = ". /opt/venv/bin/activate && python main.py"
+
+[variables]
+PORT = "8080"
+PYTHONDONTWRITEBYTECODE = "1"
+PYTHONUNBUFFERED = "1"
+PYTHONFAULTHANDLER = "1"
+
+# ── Railway Volume Mount for Persistent Database ───────────────
+# Make sure to create a volume at /data in Railway dashboard
+# Settings → Volumes → Add Volume → Path: /data
+
+[exposed]
+0 = "8080"
